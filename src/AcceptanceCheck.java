@@ -35,8 +35,34 @@ public class AcceptanceCheck {
                         + " | " + ac23.query("R01"),
                 "剩餘份數不足 | 0 | 雞腿飯，剩餘 1 份");
 
-        System.out.println("通過 " + passed + " / 6 條");
-        if (passed != 6) {
+        ReservationService ac31 = newService(2, 2);
+        String setup31 = ac31.reserve("S01", "R01", 2);
+        String stockBefore31 = ac31.query("R01");
+        String cancelled31 = ac31.cancel("S01", "R01");
+        passed += check("AC-3.1",
+                setup31 + " | " + stockBefore31 + " | " + cancelled31
+                        + " | " + ac31.reservedQuantity("S01", "R01") + " | " + ac31.query("R01"),
+                "預訂成功：雞腿飯 2 份 | 雞腿飯，已售完 | 取消成功：雞腿飯 2 份 | 0 | 雞腿飯，剩餘 2 份");
+
+        ReservationService ac32 = newService(3, 2);
+        String setup32 = ac32.reserve("S02", "R01", 1);
+        String denied32 = ac32.cancel("S01", "R01");
+        passed += check("AC-3.2",
+                setup32 + " | " + denied32 + " | " + ac32.reservedQuantity("S02", "R01")
+                        + " | " + ac32.reservedQuantity("S01", "R01") + " | " + ac32.query("R01"),
+                "預訂成功：雞腿飯 1 份 | 查無你的預訂 | 1 | 0 | 雞腿飯，剩餘 2 份");
+
+        ReservationService ac33 = newService(2, 2);
+        String setup33 = ac33.reserve("S01", "R01", 2);
+        String first33 = ac33.cancel("S01", "R01");
+        String second33 = ac33.cancel("S01", "R01");
+        passed += check("AC-3.3",
+                setup33 + " | " + first33 + " | " + second33
+                        + " | " + ac33.reservedQuantity("S01", "R01") + " | " + ac33.query("R01"),
+                "預訂成功：雞腿飯 2 份 | 取消成功：雞腿飯 2 份 | 查無你的預訂 | 0 | 雞腿飯，剩餘 2 份");
+
+        System.out.println("通過 " + passed + " / 9 條");
+        if (passed != 9) {
             System.exit(1);
         }
     }

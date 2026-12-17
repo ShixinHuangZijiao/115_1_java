@@ -52,6 +52,23 @@ public class ReservationService {
         return "預訂成功：" + mealBox.getName() + " " + quantity + " 份";
     }
 
+    public String cancel(String studentId, String mealId) {
+        MealBox mealBox = findMealBox(mealId);
+        if (mealBox == null) {
+            return "查無此餐盒";
+        }
+
+        Reservation reservation = findReservation(studentId, mealId);
+        if (reservation == null) {
+            return "查無你的預訂";
+        }
+
+        int quantity = reservation.getQuantity();
+        reservations.remove(reservation);
+        mealBox.restoreStock(quantity);
+        return "取消成功：" + mealBox.getName() + " " + quantity + " 份";
+    }
+
     int reservedQuantity(String studentId, String mealId) {
         Reservation reservation = findReservation(studentId, mealId);
         return reservation == null ? 0 : reservation.getQuantity();

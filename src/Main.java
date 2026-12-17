@@ -12,7 +12,7 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         boolean running = true;
         while (running) {
-            System.out.println("1. 查詢餐盒  2. 預訂餐盒  0. 離開");
+            System.out.println("1. 查詢餐盒  2. 預訂餐盒  3. 取消預訂  0. 離開");
             System.out.print("請選擇功能：");
             if (!scanner.hasNextLine()) {
                 break;
@@ -56,6 +56,21 @@ public class Main {
                     }
                 }
                 quantityInput.close();
+            } else if ("3".equals(choice)) {
+                System.out.print("請輸入學生編號：");
+                if (!scanner.hasNextLine()) {
+                    break;
+                }
+                String studentId = scanner.nextLine().trim();
+                if (!"S01".equals(studentId) && !"S02".equals(studentId)) {
+                    System.out.println("查無此學生");
+                    continue;
+                }
+                System.out.print("請輸入餐盒編號：");
+                if (!scanner.hasNextLine()) {
+                    break;
+                }
+                System.out.println(service.cancel(studentId, scanner.nextLine().trim()));
             } else if ("0".equals(choice)) {
                 running = false;
             } else {

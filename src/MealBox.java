@@ -25,5 +25,9 @@ public abstract class MealBox {
         remaining -= quantity;
     }
 
+    void restoreStock(int quantity) {
+        remaining += quantity;
+    }
+
     public abstract int getLimitPerStudent();
 }
