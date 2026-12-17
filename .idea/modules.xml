@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/campus-lunch-reservation.iml" filepath="$PROJECT_DIR$/campus-lunch-reservation.iml" />
+      <module fileurl="file://$PROJECT_DIR$/campus-lunch.iml" filepath="$PROJECT_DIR$/campus-lunch.iml" />
     </modules>
   </component>
 </project>
